@@ -1,6 +1,6 @@
-function region_get_kill(){
-	if (ds_map_exists(global.region_kills, global.region)) {
-		return global.region_kills[?global.region]
+function region_get_kill(region=global.region.name){
+	if (struct_exists(global.region.kills,region)) {
+		return global.region.kills[$ region];
 	}
 	return false
 }

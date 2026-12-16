@@ -114,13 +114,13 @@ function item_use(_item) {
 		var ex = ""
 		heal_player(_item.stats.heal);
 		if (global.stat.hp >= global.stat.hp_max) { 
-			ex = "\n<z>Your HP was maxed out!";
+			ex = "\n<w>Your HP was maxed out!";
 			cutscene = create_dialogue($"* You ate the {item_name(_item)}.{ex}");
 		}
 		audio_play_sound(snd_heal_c,0,0);
 		array_delete(global.inventory,in, 1);
 	} else if (_item.type == ITEM_TYPES.SPECIAL) {
-		if (is_method(_item.func)) {
+		if (is_callable(_item.func)) {
 			cutscene = script_execute(_item.func)	
 		}
 		if (_item.remove_self) {array_delete(global.inventory,in, 1)}

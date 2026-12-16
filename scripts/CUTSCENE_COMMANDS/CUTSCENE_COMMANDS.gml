@@ -22,12 +22,9 @@ function c_custom(_function,_args=[]) {
 }
 function c_secondary(_function) {
 	c_cmd([_function], function(_function) {
-		if (is_method(_function)) {
+		if (is_callable(_function)) {
 			with(creator) {
-				var s = variable_clone(variable_instance_get(id,CUTSCENE_VARIABLE));
-				variable_instance_set(id,CUTSCENE_VARIABLE,[])
-				create_cutscene(_function);
-				variable_instance_set(id,CUTSCENE_VARIABLE,s);
+				create_cutscene(_function)
 			}
 			end_action()
 		}
@@ -147,7 +144,7 @@ function c_image_speed(obj, imgSpeed, imgIndex=0) {
 function c_face_at(obj, _direction,_index=0,_image_speed=0) {
 	c_cmd([obj, _direction,_index,_image_speed],
 	function(obj, _direction,_index,_image_speed) {
-		if (object_get_parent(obj.object_index) == parActor) {
+		if (is_actor(obj)) {
 			obj.face_at(_direction);
 			obj.image_speed = _image_speed;
 			obj.image_index = _index;
@@ -160,7 +157,7 @@ function c_canMove(_bool, _wait_to_ready=true) {
 	c_cmd([_bool,	_wait_to_ready],
 	function(_bool,	_wait_to_ready) {
 		player_nocontrol = !_bool
-		if (instance_exists(obj_player) && _wait_to_ready) {
+		if (instance_exists(obj_player) && (_wait_to_ready && !_bool)) {
 			if (obj_player.ready_to_cutscene) {end_action()};	
 		} else {end_action()};
 	})

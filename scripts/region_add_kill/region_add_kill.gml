@@ -1,5 +1,5 @@
-function region_add_kill(amount){
-	if (ds_map_exists(global.region_kills, global.region)) {
-		global.region_kills[?global.region] += real(amount)
-	}
+function region_add_kill(amount, region = global.region.name){
+	if (struct_exists(global.region.kills, region)) {
+		struct_set(global.region.kills,region,global.region.kills[$ region]+amount);
+	};
 }

@@ -216,7 +216,7 @@
   "name":"fnt_mars",
   "parent":{
     "name":"Fonts",
-    "path":"folders/ENGINE/Fonts.yy",
+    "path":"folders/@ENGINE/Fonts.yy",
   },
   "pointRounding":0,
   "ranges":[

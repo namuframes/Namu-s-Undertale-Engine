@@ -83,10 +83,14 @@ update_bubble = function() {
 	draw_lang_font(font)
 	pointer.x = x;
 	pointer.y = y;
+	txthandler = doodle(text[curtxt],,,c_black,font,.5,.5,0,length,,,,writer)
+	
+	var w = txthandler.width;
+	var h = txthandler.height;
 	var extra_w = string_width("W")*1.6
 	var extra_h = string_height("I")*1.6
-	width = max(txthandler.width,sprite_get_width(spr_speech_bubble))+txt_offset.x+extra_w
-	height = max(txthandler.height,sprite_get_height(spr_speech_bubble))+txt_offset.y+extra_h
+	width = max(w,sprite_get_width(spr_speech_bubble))+txt_offset.x+extra_w
+	height = max(h,sprite_get_height(spr_speech_bubble))+txt_offset.y+extra_h
 
 	update_side();
 	
@@ -118,7 +122,7 @@ can_draw = false
 text = []
 outline_size = 2
 curtxt = 0
-target = undefined
+target = noone
 font = fnt_dotum
 
 writer = new doodle_typer()
@@ -158,6 +162,6 @@ txt = {
 	x: 0,
 	y: 0
 }
-txthandler = undefined;
+txthandler = noone;
 alarm[0] = 1;
 ready = false;

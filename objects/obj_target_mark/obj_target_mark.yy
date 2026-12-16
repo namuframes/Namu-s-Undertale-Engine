@@ -10,7 +10,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"AttackGrid",
-    "path":"folders/ENGINE/Objects/BATTLE/AttackGrid.yy",
+    "path":"folders/@ENGINE/Objects/BATTLE/AttackGrid.yy",
   },
   "parentObjectId":null,
   "persistent":false,

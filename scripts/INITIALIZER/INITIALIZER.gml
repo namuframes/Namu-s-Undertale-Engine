@@ -1,5 +1,6 @@
-global.border = false
 randomise()
+global.border = false;
+
 game_set_speed(FPS,gamespeed_fps);
 window_set_size(WINDOW_WIDTH,WINDOW_HEIGHT)
 window_center()
@@ -23,7 +24,7 @@ var portrait = function(character="",face=undefined) {
 
 var talker = function(target) {
 	var obj = string_to_asset(target);
-	if (instance_exists(obj) && creator.object_index == obj_txtbox) {creator.change_target(obj);}
+	if (creator.object_index == obj_txtbox) {creator.change_target(obj)};
 }
 
 doodle_add_typer_command("talker",talker);

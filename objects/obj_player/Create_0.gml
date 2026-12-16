@@ -15,7 +15,7 @@ function frisk_dance(object=obj_collision){
 	if (instance_place(x,y-spd,object)) {
 		if (input_check(INPUT_DOWN) && input_check(INPUT_UP)) {
 			if (face != DIR.UP) {face = DIR.UP};
-			vsp += spd;
+			vsp += spd*DELTA(true);
 			face = DIR.DOWN
 		};
 	};

@@ -12,5 +12,5 @@ instance_create_depth(t_x+space,box.y+80,0,obj_bullet_butterfly)
 with(obj_bullet_butterfly) {
 	image_angle = 90;
 	vspeed = -3;
-	if (bbox_bottom < box.bbox_top) {instance_destroy();}
+	destroy_method = DIR.UP;
 }

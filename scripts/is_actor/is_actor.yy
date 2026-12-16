@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"is_actor",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"is_actor",
+  "parent":{
+    "name":"OVERWORLD",
+    "path":"folders/@ENGINE/Scripts/OVERWORLD.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

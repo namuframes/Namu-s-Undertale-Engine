@@ -1,5 +1,4 @@
 draw_lang_font(font)
-txthandler = doodle(text[curtxt],,,c_black,,.5,.5,0,length,,,,writer)
 update_bubble()
 
 if (!ready) {exit};

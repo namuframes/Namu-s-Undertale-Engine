@@ -10,7 +10,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"NON-PLACEABLE",
-    "path":"folders/ENGINE/Objects/NON-PLACEABLE.yy",
+    "path":"folders/@ENGINE/Objects/NON-PLACEABLE.yy",
   },
   "parentObjectId":null,
   "persistent":false,

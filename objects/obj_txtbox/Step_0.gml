@@ -10,7 +10,7 @@ if (curtxt < array_length(text)) {
 		}
 		
 		if (instance_exists(target)) {
-			if (object_get_parent(target.object_index) == parNpc || target.object_index == parNpc) {
+			if (is_actor(target)) {
 				target.talk = is_writing;
 			};
 		};
@@ -36,7 +36,7 @@ if (curtxt < array_length(text)) {
 					if (input_pressed(INPUT_CONFIRM)) {
 						var scr = questions[question_index][1]
 						var t = instance_exists(creator) ? creator : id
-						if (is_method(scr)) {
+						if (is_callable(scr)) {
 							with(t) {change_cutscene(scr)};
 							instance_destroy()
 						}

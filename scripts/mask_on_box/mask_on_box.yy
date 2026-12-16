@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"mask_on_box",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"mask_on_box",
+  "parent":{
+    "name":"BATTLE",
+    "path":"folders/@ENGINE/Scripts/BATTLE.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

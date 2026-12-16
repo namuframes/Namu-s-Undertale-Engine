@@ -6,7 +6,7 @@ if (index != prev_index) {
 }
 
 if (input_pressed(INPUT_CONFIRM)) {
-	if (is_method(options[index].script)) {
+	if (is_callable(options[index].script)) {
 		script_execute(options[index].script);
 	}
 	instance_destroy();

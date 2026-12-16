@@ -6,8 +6,6 @@ if (im_focus) {
 	if (index != prev_index) {audio_play_sound(snd_select,0,0)}
 	index = wrap(index,0,array_length(options)-1)
 
-	if (input_pressed(INPUT_CANCEL)  || input_pressed(INPUT_SPECIAL)) {instance_destroy()};
-
 	if (input_pressed(INPUT_CONFIRM)) {
 		if (options[index].selectable) {
 			audio_play_sound(snd_confirm,0,0)
@@ -24,6 +22,8 @@ if (im_focus) {
 				break;
 			};
 		} else {audio_play_sound(snd_deny,0,0)}
+	} else {
+		if (input_pressed(INPUT_CANCEL)  || input_pressed(INPUT_SPECIAL)) {instance_destroy()};	
 	};
 }
 	

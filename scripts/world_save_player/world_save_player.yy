@@ -6,7 +6,7 @@
   "name":"world_save_player",
   "parent":{
     "name":"OVERWORLD",
-    "path":"folders/ENGINE/Scripts/OVERWORLD.yy",
+    "path":"folders/@ENGINE/Scripts/OVERWORLD.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

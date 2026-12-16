@@ -14,7 +14,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"Non-Placeable",
-    "path":"folders/ENGINE/Objects/BATTLE/Non-Placeable.yy",
+    "path":"folders/@ENGINE/Objects/BATTLE/Non-Placeable.yy",
   },
   "parentObjectId":null,
   "persistent":false,

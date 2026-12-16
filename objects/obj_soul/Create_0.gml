@@ -8,13 +8,11 @@ spd = PLAYER.soul_speed;
 
 follow_border = true
 
-state = STATE.free
+state = STATE.free;
 mode = SOUL_MODE.RED;
 
-jump_force = 1;
-gravity_force = jump_force/3;
-
-jump_hold=0
+jump_force = 6;
+gravity_force = .3;
 
 shoot_timer = 0;
 shoot_delay = 4;

@@ -15,7 +15,7 @@
   "name":"bgm_battle",
   "parent":{
     "name":"BGM",
-    "path":"folders/ENGINE/Sounds/BGM.yy",
+    "path":"folders/@ENGINE/Sounds/BGM.yy",
   },
   "preload":false,
   "resourceType":"GMSound",

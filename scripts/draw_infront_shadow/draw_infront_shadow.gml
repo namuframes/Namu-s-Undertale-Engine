@@ -9,5 +9,5 @@ function draw_infront_shadow(_x,_y,colour=c_black,sprite=sprite_index,index=imag
 	draw_solid_colour(colour,alpha);
 	draw_sprite_ext(sprite,index,x+_x,y+_y,xscale,yscale,angle,c_white,alpha)
 	shader_reset()
-	draw_not_on_mask();
+	draw_end_mask();
 }

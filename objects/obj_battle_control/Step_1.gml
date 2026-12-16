@@ -63,7 +63,7 @@ while(!array_contains(break_array,TURN) && !stop) {
 				}
 			
 				if (instance_exists(parTurn)) {//If there is an attack, prepare the box and yeah :3
-					box_reset();	box_size(160,136);	battle_soul_visible(true);
+					box_reset();	box_tween(160,136);	battle_soul_visible(true);
 				};
 				turn_event(TURN_EVENTS.TURN_PREPARATION);
 				oneshot=false;

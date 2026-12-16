@@ -10,7 +10,7 @@ switch(state) {
 			if (!tween_exists(fadein_tag)) { //End
 				alpha = 1;
 				state++;
-				if (is_method(fadein_end)) {script_execute(fadein_end)};
+				if (is_callable(fadein_end)) {script_execute(fadein_end)};
 			}
 		};
 	break;
@@ -18,7 +18,7 @@ switch(state) {
 	case 1: //Waiting...
 		if (fade_wait <= 0) {
 			state++;	
-			if (is_method(fadeout_start)) {script_execute(fadeout_start)};
+			if (is_callable(fadeout_start)) {script_execute(fadeout_start)};
 		} else {fade_wait-=1*DELTA()};
 	break;
 	
@@ -34,7 +34,7 @@ switch(state) {
 	break;
 };
 	
-if (is_method(step)) {script_execute(step)};
+if (is_callable(step)) {script_execute(step)};
 	
 if (sp != state) {
 	oneshot = true;

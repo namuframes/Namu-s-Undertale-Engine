@@ -4,11 +4,7 @@ image_xscale = 2;
 image_yscale = 2;
 
 on_battle = function() { //Returns weather the enemy is on battle or not
-	var arry = obj_battle_control.enemy;
-	for(var i = 0; i < array_length(arry); i++) {
-		if (arry[i] == id) {return true};
-	}
-	return false;
+	return array_contains(obj_battle_control.enemy,id);
 }
 
 in_battle = function() {return on_battle()} //Same shit as on battle lol

@@ -55,7 +55,7 @@ function no_cutscene() {
 
 	with(parTurn) {if (instance_exists(my_scene)) {endd=false}};
 
-	if (instance_exists(my_cutscene) || instance_exists(parCutscene)) {endd = false}
+	if (instance_exists(my_cutscene) || instance_exists(obj_cutscene)) {endd = false}
 	return endd
 }
 
@@ -160,7 +160,6 @@ array_foreach(buttons,function(val,i) {
 })
 
 mercy_actions = ["Spare","Flee"]
-wait_damage = false; //For damage animation
 my_cutscene = undefined;
 
 heart_offset = {

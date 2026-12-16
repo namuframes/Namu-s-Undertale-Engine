@@ -6,26 +6,25 @@ function doodle_typer() constructor{
 			input: false
 		};
 		prev_index = index;
-		blip_delay = 1;
 		if (instance_exists(manager)) {manager.wipe_surfaces()};
 	}
 	manager = noone;
 	creator = other;
 	
-	done=false
+	done = false;
 	
-	skipable = true
+	skipable = true;
 	can_proceed = true;
 	is_writing = false;
 	voice = noone;
 	input = [];
 	autopause = false;
-	
-	
+
 	prepare();
+	speed = 1;
 	
-	speed=1
-	
+	voice_timer = undefined;
+
 	static sound = function(_soundasset) {voice = _soundasset};
 	
 	static length = function() {return array_length(input)};
@@ -46,7 +45,7 @@ function doodle_typer() constructor{
 	static char = function(offset=0) {return get_input(pos()-1+offset).char};
 	
 	static add_index = function(amount) {
-		index += amount
+		index += amount;
 		if (pos() > length()) {index = length()};
 	}
 		
@@ -55,6 +54,7 @@ function doodle_typer() constructor{
 	static pos = function() {return floor(clamp(index,0,length()))};
 	static position = function() {return pos()};
 	
+	static get_speed = function() {return speed*D_DELTA}
 	static skip = function() {
 		if (skipable) {
 			while(pos() < length()-1) { //Executing certain commands
@@ -69,44 +69,54 @@ function doodle_typer() constructor{
 	}
 	
 	static step = function() {
+		var voice_p = voice;
 		if (!instance_exists(creator)) {creator = manager.creator};
 		if (pos() < length() && length() > 0) {
 			done = false;
-			while (has_command() && index < length()-1 && !wait.input && wait.time <= 0) {
-				doodle_execute_typer_command(get_command());
-				add_index(1);
-			}
+			
 			if (wait.time <= 0 && !wait.input) {
-				add_index(speed*DELTA())
-				if (autopause) {
-					if (string_count(char(),D_AUTOPAUSE_CHAR) >= 1 && char() != "") {set_wait(.5)};
+				if (has_command()) {
+					while (has_command() && index < length() && wait.time <= 0 && !wait.input) {
+						doodle_execute_typer_command(get_command());
+						add_index(1);
+					}
+				} else {
+					add_index(get_speed());
+					if (autopause) {
+						if (string_count(char(),D_AUTOPAUSE_CHAR) >= 1 && char() != "") {set_wait(.5)};
+					};
 				}
 			} else {
-				if (wait.time > 0) {
-					wait.time -= ((wait.time>0)*speed)*DELTA()	
-				} else {
-					if (wait.input && input_pressed(INPUT_CONFIRM)) {wait.input = false}
-				};
+				wait.time -= (wait.time>0)*get_speed();
+				if (input_pressed(INPUT_CONFIRM)) {wait.input = false};
 			};
 			if (instance_exists(manager)) {manager.show = pos()};
 		} else {
-			done=true;
+			done = true;
+			if (time_source_exists(voice_timer)) {time_source_destroy(voice_timer)};
 		};
 		
+		var is_valid = string_pos(char(),D_NO_BLIP_STRING) <= 0
 		if (prev_index != pos()) {
-			is_writing = true
-			prev_index = pos()
+			is_writing = true;
+			prev_index = pos();
 		} else {is_writing=false};
 		
 		if (is_writing) {
-			var is_valid = string_pos(char(),D_NO_BLIP_STRING) <= 0
-
-			if (is_valid) {
-				var frequency = doodle_get_bliprule(voice).frequency;
-				if (blip_delay <= 1) {
-					doodle_play_blip(voice)
-					blip_delay = frequency
-				} else {blip_delay--};
+			//If the voice changed or I don't have a voice timer
+			if (voice_p != voice || !time_source_exists(voice_timer)) {
+				//If I already have a voice timer, destroy it
+				if (time_source_exists(voice_timer)) {time_source_destroy(voice_timer)};
+				
+				var _delay = doodle_get_bliprule(voice).delay;
+				voice_timer = time_source_create(time_source_game,_delay,time_source_units_seconds,function() {
+					doodle_play_blip(voice);
+					time_source_reset(voice_timer);
+				});
+			};
+			
+			if (is_valid) { //Playing the voice
+				time_source_start(voice_timer);
 			};
 		};
 	};

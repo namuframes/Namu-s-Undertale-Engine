@@ -1,5 +1,3 @@
-#macro DEFAULT_LANGUAGE "English"
-
 global.LANG = DEFAULT_LANGUAGE;
 global.LANG_BASE_MAP = {};
 global.LANG_TEXT = {};
@@ -49,8 +47,10 @@ function json_to_string(file_path) {
 	return str;
 }
 
-function lang_directory(lang=global.LANG,folder="") {return $"{working_directory}/lang/{string_lower(lang)}/{folder}/";}
-function lang_file(lang=global.LANG) {return lang_directory(lang)+"lang.json";}
+function prepare_directory(folder,language=global.LANG) {
+	var p = $"{lang_directory(language)}{folder}";
+	if (!directory_exists(p)) {directory_create(p)};
+}
 
 function __create_template(filepath,_start="", _middle="", _end="") {
 	if (!file_exists(filepath)) {
@@ -66,6 +66,40 @@ function __create_template(filepath,_start="", _middle="", _end="") {
 
 function __create_json_template(file, _start="{", _middle="", _end="}") {
 	__create_template(file,_start,_middle,_end)
+}
+
+function lang_directory(lang=global.LANG,folder="") {return $"{working_directory}/lang/{string_lower(lang)}/{folder}/"};
+
+function lang_merge(source, target, path, file) {
+	var names = struct_get_names(source);
+	for (var i = 0; i < array_length(names); i++) {
+		var name = names[i];
+		var value = source[$ name];
+		var key = (path == "") ? name : $"{path}.{name}";
+		
+		if (is_struct(value)) { //Is a struct, merge it into the existing one (or create it)
+			if (!struct_exists(target, name)) {target[$ name] = {}} 
+			else if (!is_struct(target[$ name])) {
+				show_message($"The key \"{key}\" is a struct here but not in another file.\nThis came from {file}");
+				continue;
+			}
+			lang_merge(value, target[$ name], key, file);
+		} else if (struct_exists(target, name)) { //Already have this exact key
+			show_message($"The key \"{key}\" already exists.\nThis came from {file}");
+		} else {target[$ name] = value}
+	}
+}
+
+function lang_parse_text(lang) {
+	var dir = lang_directory(lang, "strings");
+	var files = directory_files(dir, "json");
+	var output = {};
+	for (var i = 0; i < array_length(files); i++) {
+		var path = $"{dir}{files[i]}";
+		var parsed = json_parse(json_to_string(path));
+		lang_merge(parsed, output, "", files[i]);
+	}
+	return output;
 }
 
 function lang_map_update() {
@@ -89,7 +123,7 @@ function lang_map_update() {
 				size = struct_exists(global.LANG_FONT[$ name],"size") ? global.LANG_FONT[$ name].size : 12
 				struct_set(global.LANG_FONT[$ name],"font",font_add(file,size,false,false,32,128))
 			}
-		} else if (DEVELOPER_MODE) {
+		} else if (LANGUAGE_CREATE_TEMPLATE) {
 			__create_json_template($"{lang_directory(DEFAULT_LANGUAGE,"fonts")}config.json");
 		}
 	
@@ -106,10 +140,11 @@ function lang_map_update() {
 			}
 		}
 	
-		global.LANG_TEXT =  json_parse(json_to_string(lang_file()));
+		// Text Config
+		global.LANG_TEXT = lang_parse_text(global.LANG);
 	}
 	
-	if (directory_exists($"{working_directory}/lang/")) {
+	if (directory_exists($"{working_directory}/lang/")) { //Grabbing the availabe languages in the languages json
 		var file = $"{working_directory}/lang/languages.json"
 		if (!file_exists(file)) {__create_json_template(file,"[",$"	\"{DEFAULT_LANGUAGE}\"","]")}
 		global.AVAILABLE_LANG = json_parse(json_to_string(file))	
@@ -117,21 +152,15 @@ function lang_map_update() {
 }
 
 function lang_setup() {
-	if (DEVELOPER_MODE) {
-		static prepare_directory = function(folder,language=global.LANG) {
-			var p = $"{lang_directory(language)}{folder}";
-			if (!directory_exists(p)) {directory_create(p)};
-		}
-
+	var ld = lang_directory(DEFAULT_LANGUAGE);
+	if (LANGUAGE_CREATE_TEMPLATE && !directory_exists(ld)) {
 		prepare_directory("sprites",DEFAULT_LANGUAGE);
 		prepare_directory("fonts",DEFAULT_LANGUAGE);
-
-		__create_json_template(lang_file(DEFAULT_LANGUAGE),"{","\"Text\": \"Text Example\"","}")
+		prepare_directory("strings",DEFAULT_LANGUAGE);
+		__create_json_template($"{ld}Example.json","{","\"Text\": \"Text Example\"","}")
+		__create_json_template($"{ld}Example2.json","{","\"Text2\": \"Text Example Number 2\"","}")
 	}
-
-	if (file_exists(lang_file(DEFAULT_LANGUAGE))) {
-		global.LANG_BASE_MAP = json_parse(json_to_string(lang_file(DEFAULT_LANGUAGE)));
-	}
+	if (global.LANG != DEFAULT_LANGUAGE) {global.LANG_BASE_MAP = lang_parse_text(global.LANG)};
 	lang_map_update();
 }
 
@@ -141,35 +170,31 @@ function lang_text(key = "") {
 	} else { //Text wasn't chached before, let's grab it
 		var parts = string_split(key, ".");
 		var sources = [global.LANG_TEXT, global.LANG_BASE_MAP];
-	
+		
 		for (var s = 0; s < array_length(sources); s++) {
 			var node = sources[s];
 			var found = true;
-		
 			for (var i = 0; i < array_length(parts); i++) {
-				if (is_struct(node) && struct_exists(node, parts[i])) {
-					node = node[$ parts[i]];
-				} else {
+				if (is_struct(node) && struct_exists(node, parts[i])) {node = node[$ parts[i]]} else {
 					found = false;
 					break;
-				}
-			}
-		
+				};
+			};
+			
 			if (found) {
 				global.LANG_CACHED_TEXT[$ key] = node; //We cached the text for next calls (Optimization i'm so happy)
 				return node
 			};
 		}
 	}
-	
-	return $"Key \"{key}\" not found in \"{string_replace(lang_file(), working_directory + "/", "")}\"";
+	return $"Key \"{key}\" not found on {global.LANG}.";
 }
 
 function lang_sprite(sprite_asset) {
 	var name = sprite_get_name(sprite_asset)
 	if (struct_exists(global.LANG_SPRITES,name)) {
 		return global.LANG_SPRITES[$ name]
-	} else if (DEVELOPER_MODE) {
+	} else if (LANGUAGE_CREATE_TEMPLATE) {
 		__create_template($"{lang_directory(DEFAULT_LANGUAGE,"sprites")}{name}.template")
 	}
 
@@ -178,14 +203,12 @@ function lang_sprite(sprite_asset) {
 
 function lang_font(font) {
 	var name = font_get_name(font)
-	if (!string_count("_newfont",name)) {
-		if (struct_exists(global.LANG_FONT,name)) {
-			if (struct_exists(global.LANG_FONT[$ name],"font")) {
-				return global.LANG_FONT[$ name].font
-			}
-		} else if (DEVELOPER_MODE) {
-			__create_template($"{lang_directory(DEFAULT_LANGUAGE,"fonts")}{name}.template")
+	if (struct_exists(global.LANG_FONT,name)) {
+		if (struct_exists(global.LANG_FONT[$ name],"font")) {
+			return global.LANG_FONT[$ name].font
 		}
+	} else if (LANGUAGE_CREATE_TEMPLATE) {
+		__create_template($"{lang_directory(DEFAULT_LANGUAGE,"fonts")}{name}.template")
 	}
 
 	return font //Font wasn't found, return the input font
@@ -196,8 +219,5 @@ function lang_set(_language) {
 	lang_setup();
 }
 
-function draw_lang_font(_font) {
-	draw_set_font(lang_font(_font))	
-}
-
-lang_set(DEFAULT_LANGUAGE)
+function draw_lang_font(_font) {draw_set_font(lang_font(_font))};
+lang_set(DEFAULT_LANGUAGE);

@@ -29,7 +29,7 @@
   "name":"rm_battle",
   "parent":{
     "name":"Rooms",
-    "path":"folders/ENGINE/Rooms.yy",
+    "path":"folders/@ENGINE/Rooms.yy",
   },
   "parentRoom":null,
   "physicsSettings":{

@@ -32,7 +32,7 @@ switch(TURN) {
 				
 				if (input_pressed(INPUT_CONFIRM)) {
 					var inst = target_enemy.instance;
-					if (is_method(inst.action[index.current].script)) {
+					if (is_callable(inst.action[index.current].script)) {
 						with (inst) {
 							my_scene = create_cutscene(action[other.index.current].script); 
 						}

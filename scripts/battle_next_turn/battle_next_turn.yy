@@ -6,7 +6,7 @@
   "name":"battle_next_turn",
   "parent":{
     "name":"BATTLE",
-    "path":"folders/ENGINE/Scripts/BATTLE.yy",
+    "path":"folders/@ENGINE/Scripts/BATTLE.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

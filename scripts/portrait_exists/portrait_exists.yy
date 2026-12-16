@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"portrait_exists",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"portrait_exists",
+  "parent":{
+    "name":"Scripts",
+    "path":"folders/@ENGINE/Scripts.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

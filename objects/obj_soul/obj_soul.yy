@@ -12,7 +12,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"BATTLE",
-    "path":"folders/ENGINE/Objects/BATTLE.yy",
+    "path":"folders/@ENGINE/Objects/BATTLE.yy",
   },
   "parentObjectId":null,
   "persistent":false,

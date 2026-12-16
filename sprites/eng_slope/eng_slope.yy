@@ -29,7 +29,7 @@
   "origin":0,
   "parent":{
     "name":"Sprites",
-    "path":"folders/ENGINE/Sprites.yy",
+    "path":"folders/@ENGINE/Sprites.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

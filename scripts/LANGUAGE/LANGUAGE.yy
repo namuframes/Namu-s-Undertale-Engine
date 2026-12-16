@@ -6,7 +6,7 @@
   "name":"LANGUAGE",
   "parent":{
     "name":"LANGUAGE",
-    "path":"folders/ENGINE/Scripts/LANGUAGE.yy",
+    "path":"folders/@ENGINE/Scripts/LANGUAGE.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

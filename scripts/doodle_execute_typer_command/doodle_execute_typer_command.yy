@@ -6,7 +6,7 @@
   "name":"doodle_execute_typer_command",
   "parent":{
     "name":"Usefull",
-    "path":"folders/DOODLE/Scripts/Usefull.yy",
+    "path":"folders/@DOODLE/Scripts/Usefull.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

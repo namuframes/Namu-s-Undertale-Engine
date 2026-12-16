@@ -6,7 +6,7 @@
   "name":"ENUMS",
   "parent":{
     "name":"INITIAL",
-    "path":"folders/ENGINE/Scripts/INITIAL.yy",
+    "path":"folders/@ENGINE/Scripts/INITIAL.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

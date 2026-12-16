@@ -3,23 +3,23 @@ switch(state) {
 		if (warning) {
 			audio_play_sound(snd_encounter,0,0)
 			warning_time=20;
-			warning=false
+			warning=false;
 		}
 
 		if (warning_time<=0) {
 			if (time <= 0) {
 				if (blinks <= 0) {
-					state=1
+					state=1;
 				} else {
 					dark = !dark
 					audio_stop_sound(snd_noise)
 					audio_play_sound(snd_noise,0,0)
 					if (dark) {
-						blinks--
+						blinks--;
 					}
 					speed += (speed_gain/max(1,blinks))*DELTA()
 					speed = clamp(speed,1,infinity)
-					time = 1;
+					time = 1*DELTA(true);
 				};
 			} else {time -= (1/speed)*DELTA()};
 		} else {warning_time-=DELTA()};
@@ -29,6 +29,7 @@ switch(state) {
 	
 	case 1:
 		if (fake) {instance_destroy()} else {
+			persistent = true;
 			dark=true;
 			state=2;
 			audio_play_sound(snd_battle_start,0,0);

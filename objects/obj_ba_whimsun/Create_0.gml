@@ -8,6 +8,7 @@ set_action("Terrorize", function() {
 set_action("Console", function() {
 	c_dialogue("* Halfway through your first\nword, Whimsun bursts into\ntears and runs away.")
 	c_wait_dialogue()
+	c_speech_bubble("AAAAAAAAA")
 	c_var(id,["spared",true])
 })
 

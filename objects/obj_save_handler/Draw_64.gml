@@ -9,7 +9,7 @@ draw_lang_font(fnt_main)
 draw_text(txt_x,txt_y,global.name)
 draw_text(txt_x+84,txt_y,$"LV {global.stat.level}")
 draw_text(txt_x+156,txt_y,$"0:00")
-draw_text(txt_x,txt_y+20,string_upper_first(global.region))
+draw_text(txt_x,txt_y+20,string_upper_first(global.region.name))
 for(var i = 0; i < array_length(options); i++) {
 	var txt = options[i].text;
 	var offx = sprite_get_width(hrt)+6

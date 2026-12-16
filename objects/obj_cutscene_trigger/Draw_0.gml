@@ -1,0 +1,1 @@
+if (global.debug) {event_inherited()} else {draw()};

@@ -1,0 +1,1 @@
+if (!has_cutscene_command()) {instance_destroy()};

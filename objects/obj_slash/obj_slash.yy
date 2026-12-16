@@ -10,7 +10,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"Player-Attacks",
-    "path":"folders/ENGINE/Objects/BATTLE/Player-Attacks.yy",
+    "path":"folders/@ENGINE/Objects/BATTLE/Player-Attacks.yy",
   },
   "parentObjectId":null,
   "persistent":false,

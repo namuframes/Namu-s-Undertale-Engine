@@ -2,7 +2,7 @@ function change_cutscene(scene,cutscene_holder_string="my_scene"){
 	var p = variable_clone(get_cutscene_variable(id))
 	set_cutscene_variable([]); //Reseting the cutscene variables for fresh new shit
 
-	if (is_method(scene)) {script_execute(scene)}
+	if (is_callable(scene)) {script_execute(scene)}
 	else if (is_array(scene)) {set_cutscene_variable(scene)}
 
 	if (variable_instance_exists(id,cutscene_holder_string)) {

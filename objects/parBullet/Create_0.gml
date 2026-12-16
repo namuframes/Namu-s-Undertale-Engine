@@ -1,12 +1,3 @@
-if (draw_on_box) {
-	visible=false	
-}
-if (instance_exists(obj_soul)) {
-	depth = obj_soul.depth-1
-} else if (instance_exists(obj_battle_box)) {
-	depth = obj_battle_box.depth-1	
-}
-
 hurt = function() {
 	var c = blue ? (obj_soul.hsp != 0 || obj_soul.vsp != 0) : true
 	if (c && can_hurt && obj_soul.visible) {
@@ -18,3 +9,6 @@ hurt = function() {
 	}	
 }
 can_hurt=true
+box = obj_battle_box;
+
+destroy_method = function() {};

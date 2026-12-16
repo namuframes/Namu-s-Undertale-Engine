@@ -59,6 +59,8 @@ switch(state) {
 	break;
 	
 	case STATE.frozen:
+		hsp = 0;
+		vsp = 0;
 		if (!ready_to_cutscene) {
 			if (wait_index([0,2])) {image_speed = 0; ready_to_cutscene = true}
 		}

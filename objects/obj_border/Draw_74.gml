@@ -48,7 +48,10 @@ if (!global.border) {
 	draw_set_colour(c_black)
 	draw_rectangle(0,0,WINDOW_WIDTH-1,WINDOW_HEIGHT-1,false)
 	draw_set_colour(c_white)
+	
+	gpu_set_blendenable(false)
 	draw_surface_stretched(application_surface,0,0,WINDOW_WIDTH,WINDOW_HEIGHT)
+	gpu_set_blendenable(true)
 	gpu_set_scissor(0,0,width-bx,height-by)
 	prepare_gui(BORDER_WIDTH,BORDER_HEIGHT,bx,by)
 }

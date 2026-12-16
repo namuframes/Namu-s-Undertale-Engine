@@ -58,26 +58,17 @@ if (state == STATE.free) {
 			default_movement(,false)
 			var on_floor = place_meeting(x,y+1,obj_collision);
 			if (!on_floor) {
-				if (input_released(INPUT_UP)) {
-					vsp=vsp*0.5
-					jump_hold=0
+				if (input_released(INPUT_UP) && vsp < 0) {
+					vsp /= 3
 				}
-				vsp+=gravity_force*DELTA()
+				vsp+=gravity_force;
 			} else {
-				jump_hold=4*(jump_force*DELTA())
-			}
-			
-			if (jump_hold > 0) {
-				if input_check(INPUT_UP) {
-					if (vsp >= 0) {vsp=-jump_force*2} else {
-						vsp-=jump_force*DELTA()
-					}
-					jump_hold-=DELTA();
-				}
+				if (input_check(INPUT_UP)) {
+					vsp = -jump_force;
+				};
 			}
 			
 			collision();
-			//show_debug_message(on_floor)
 		
 			x += hsp;
 			y += vsp;

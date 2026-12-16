@@ -1,22 +1,20 @@
-
+LIVE;
 //if (!is_struct(writer)) {exit}
 switch(type) {
 	case BOX_TYPE.overworld:
-		var text_pos = {
-			x: 14,
-			y: 10
-		}
-		
-		
+		var text_pos = {x: 14,y: 10};
 		draw_box(x,y,width,height);
+		
 		if (instance_exists(portrait)) {
-			var s = 50
-			text_pos.x += s;
+			var s = 58;
 			var off_x = portrait.sprite_xoffset;
 			var off_y = portrait.sprite_yoffset;
-			var spr_width = portrait.sprite_width/2;
-			var spr_height = portrait.sprite_height/2;
-			portrait.draw((x+30+off_x)-spr_width,(y+30+off_y)-spr_height);
+			var spr_width = portrait.sprite_width;
+			var spr_height = portrait.sprite_height;
+			var _x = x+width*.13,	_y = y+height*.5;
+			portrait.draw((_x+off_x)-spr_width/2,(_y+off_y)-spr_height/2);
+
+			text_pos.x += s;
 		}
 
 		var final_length = (width-text_pos.x-4)

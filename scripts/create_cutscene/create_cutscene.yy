@@ -6,7 +6,7 @@
   "name":"create_cutscene",
   "parent":{
     "name":"CUTSCENE",
-    "path":"folders/ENGINE/Scripts/CUTSCENE.yy",
+    "path":"folders/@ENGINE/Scripts/CUTSCENE.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

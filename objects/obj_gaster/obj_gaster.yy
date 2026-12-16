@@ -13,6 +13,7 @@
     {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"parNpc","path":"objects/parNpc/parNpc.yy",},"propertyId":{"name":"talk_left","path":"objects/parNpc/parNpc.yy",},"resource":{"name":"spr_gaster_l_talk","path":"sprites/spr_gaster_l_talk/spr_gaster_l_talk.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"spr_gaster_l_talk",},
     {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"parNpc","path":"objects/parNpc/parNpc.yy",},"propertyId":{"name":"talk_up","path":"objects/parNpc/parNpc.yy",},"resource":{"name":"spr_gaster_u_talk","path":"sprites/spr_gaster_u_talk/spr_gaster_u_talk.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"spr_gaster_u_talk",},
     {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"parNpc","path":"objects/parNpc/parNpc.yy",},"propertyId":{"name":"talk_right","path":"objects/parNpc/parNpc.yy",},"resource":{"name":"spr_gaster_r_talk","path":"sprites/spr_gaster_r_talk/spr_gaster_r_talk.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"spr_gaster_r_talk",},
+    {"$GMOverriddenProperty":"v1","%Name":"","name":"","objectId":{"name":"obj_collision","path":"objects/obj_collision/obj_collision.yy",},"propertyId":{"name":"collideable","path":"objects/obj_collision/obj_collision.yy",},"resourceType":"GMOverriddenProperty","resourceVersion":"2.0","value":"True",},
   ],
   "parent":{
     "name":"OBJECTS",

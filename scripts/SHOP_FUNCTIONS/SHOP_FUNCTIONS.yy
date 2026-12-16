@@ -6,7 +6,7 @@
   "name":"SHOP_FUNCTIONS",
   "parent":{
     "name":"SHOP",
-    "path":"folders/ENGINE/Scripts/SHOP.yy",
+    "path":"folders/@ENGINE/Scripts/SHOP.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

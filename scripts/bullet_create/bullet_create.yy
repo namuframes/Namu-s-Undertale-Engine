@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"bullet_create",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"bullet_create",
+  "parent":{
+    "name":"BATTLE",
+    "path":"folders/@ENGINE/Scripts/BATTLE.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

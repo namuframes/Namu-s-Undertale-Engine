@@ -15,7 +15,7 @@
   "name":"snd_select",
   "parent":{
     "name":"SFX",
-    "path":"folders/ENGINE/Sounds/SFX.yy",
+    "path":"folders/@ENGINE/Sounds/SFX.yy",
   },
   "preload":false,
   "resourceType":"GMSound",

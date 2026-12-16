@@ -6,7 +6,7 @@
   "name":"get_draw_font",
   "parent":{
     "name":"Scripts",
-    "path":"folders/ENGINE/Scripts.yy",
+    "path":"folders/@ENGINE/Scripts.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

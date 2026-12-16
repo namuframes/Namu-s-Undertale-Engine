@@ -26,7 +26,7 @@
   "origin":0,
   "parent":{
     "name":"ICONS",
-    "path":"folders/ENGINE/Sprites/ICONS.yy",
+    "path":"folders/@ENGINE/Sprites/ICONS.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

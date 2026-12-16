@@ -12,8 +12,8 @@
   "name":"__OBJ_DOODLER_TEXT_HANDLER",
   "overriddenProperties":[],
   "parent":{
-    "name":"DOODLE",
-    "path":"folders/DOODLE.yy",
+    "name":"@DOODLE",
+    "path":"folders/@DOODLE.yy",
   },
   "parentObjectId":null,
   "persistent":false,

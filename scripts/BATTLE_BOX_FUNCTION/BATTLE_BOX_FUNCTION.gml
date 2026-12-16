@@ -1,4 +1,4 @@
-function box_size(_width=undefined,_height=undefined,_x=undefined,_y=undefined, angle=undefined, ease_type=EASE_LINEAR,spd=3, destroy_method=function(){}){
+function box_tween(_width=undefined,_height=undefined,_x=undefined,_y=undefined, angle=undefined, ease_type=EASE_LINEAR,spd=3, destroy_method=function(){}){
 	var tag = "bulletBorder.";
 	with (obj_battle_box) {
 		if (is_numeric(_width))		{tween(id,tag+"width","width",_width,ease_type,spd,,destroy_method)};
@@ -11,7 +11,7 @@ function box_size(_width=undefined,_height=undefined,_x=undefined,_y=undefined, 
 
 function box_reset(ease_type=undefined,spd=undefined) {
 	var nrm = obj_battle_box.normal;
-	box_size(nrm.width,nrm.height,nrm.x,nrm.y,nrm.angle, ease_type,spd);
+	box_tween(nrm.width,nrm.height,nrm.x,nrm.y,nrm.angle, ease_type,spd);
 }
 
 function box_tweening() {

@@ -4,7 +4,7 @@
   "name":"shader_solid_color",
   "parent":{
     "name":"Shaders",
-    "path":"folders/ENGINE/Shaders.yy",
+    "path":"folders/@ENGINE/Shaders.yy",
   },
   "resourceType":"GMShader",
   "resourceVersion":"2.0",

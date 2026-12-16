@@ -1,7 +1,7 @@
 if (instance_exists(target)) {
 	var t =  (max(1,time)*1.5);
 	var loss = ((range*.25)/t)*DELTA();
-	if (range_x <= 0 && range_y <= 0) {instance_destroy()}
+	if (range_x <= 0 && range_y <= 0) {instance_destroy();	exit};
 	if (target.object_index != obj_cam) {
 		with(target) {
 			var o = other;
@@ -23,4 +23,6 @@ if (instance_exists(target)) {
 		range_y -= loss;
 	}
 	alarm[0] = t;
-} else {instance_destroy(id,false)};
+} else {
+	instance_destroy(id,false)
+};

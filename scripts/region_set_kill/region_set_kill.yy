@@ -6,7 +6,7 @@
   "name":"region_set_kill",
   "parent":{
     "name":"REGION",
-    "path":"folders/ENGINE/Scripts/OVERWORLD/REGION.yy",
+    "path":"folders/@ENGINE/Scripts/OVERWORLD/REGION.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

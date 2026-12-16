@@ -37,7 +37,7 @@ text_draw = function(_x,_y,_length=infinity) {
 				if (ut_style) {
 					__y = (_y+height*.75);
 				} else {
-					__y = _y+centerY+sh*0.4
+					__y = _y+centerY
 					__x = centerX-sw*0.3;
 					var gapx = max(_heartSpace,sw);
 					if (i == 0) {__x = _x+_heartSpace}
@@ -67,31 +67,31 @@ change_target = function(_id) {
 };
 
 set_portrait = function(input="",face=undefined) {
-	var p = portrait;
-	switch(string_lower(input)) {
-		case "gaster":
-			portrait = obj_portrait_gaster;
-		break;
+	var p = portrait,	created_first = false;
 	
-		case "": portrait = noone break;
-	};
-	if (portrait != p) { //Destroying the old portrait
-		if (instance_exists(p)) {instance_destroy(p)};	
-	};
-
-	if (asset_get_type(portrait) == asset_object || instance_exists(portrait)) {
-		if (!instance_exists(portrait)) {
-			portrait = instance_create_depth(0,0,0,portrait)
-		} else {
-			portrait.face = input	
+	if (portrait_exists(input)) {
+		var obj = portrait_get(input)
+		if (!instance_exists(obj)) {
+			portrait = instance_create_depth(0,0,0,obj);
+			if (is_string(face)) {portrait.face = face};
+			created_first = true;
 		};
 	};
 
+	if (portrait != p) { //Destroying the old portrait
+		if (instance_exists(p)) {
+			instance_destroy(p)
+		};
+	};
+	if (string_length(input) <= 0) {instance_destroy(portrait)};
+	
 	if (instance_exists(portrait)) {
-		writer.sound(portrait.voice)
-		if (is_string(face)) {portrait.face = face};
+		if (!created_first) {
+			portrait.face = input;
+		};
+		writer.sound(portrait.voice);
 	} else {
-		writer.sound(voice)	
+		writer.sound(voice);	
 	};
 };
 
@@ -101,8 +101,8 @@ x = 16; y = top ? 160 : 4
 width = 289;
 height = 76
 type = BOX_TYPE.overworld;
-creator = undefined;
-target = undefined;
+creator = noone;
+target = noone;
 if (room == rm_battle) {type = BOX_TYPE.battle}
 
 text = [];

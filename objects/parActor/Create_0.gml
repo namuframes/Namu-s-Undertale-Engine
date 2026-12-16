@@ -1,4 +1,5 @@
 follow_depth();
+__is_actor = true
 function set_sprite(_name,_val) {
 	struct_set(sprite,_name,is_array(_val) ? _val : [_val])	
 }
@@ -57,3 +58,5 @@ sprite = {};
 
 offset_x = 0;
 offset_y = 0;
+
+talk = false;

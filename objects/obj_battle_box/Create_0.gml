@@ -49,3 +49,11 @@ function wall_set(_wall, _lx, _ly, _xs, _ys, _px, _py, _c, _s, _a) {
 	_wall.image_xscale = _xs;
 	_wall.image_yscale = _ys;
 }
+
+mask_draw = function() {
+	var t = thickness
+	var tx = (t*2/(sprite_get_width(sprite_index)))
+	var ty = (t*2/(sprite_get_height(sprite_index)))
+
+	draw_sprite_ext(sprite_index,image_index,x,y,image_xscale-tx,image_yscale-ty,image_angle,c_white,image_alpha);	
+}

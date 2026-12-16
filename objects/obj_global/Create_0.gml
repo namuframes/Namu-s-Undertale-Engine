@@ -1,5 +1,5 @@
 global.name = "Chara";
-global.time = 0
+global.time = 0;
 global.stat = {
 	weapon: "",
 	attack: 0,
@@ -17,27 +17,22 @@ global.saved_player = {
 	y: 0,
 	room: 0,
 	face: DIR.DOWN
-}
+};
 
-global.inventory = []
+global.inventory = [];
 
 global.fullscreen = false;
 
 global.ENCOUNTER_ID = ENCOUNTER_ID.SPECIAL_WHIMSUN;
 global.debug = false;
 
-global.region_kills = ds_map_create();
-global.region_population = ds_map_create();
-global.region = string_get_suffix(room_get_name(room))
+global.region = {
+	name: string_get_suffix(room_get_name(room)),
+	kills: {},
+	population: {}
+}
 
-global.room_player_info = ds_map_create()
+global.room_player_info = ds_map_create();
 
-item_add(new item_toy_knife())
-item_add(new item_bandage())
-item_add(new item_bandage())
-item_add(new item_bandage())
-
-item_add(new item_bandage())
-item_add(new item_bandage())
-item_add(new item_bandage())
-item_add(new item_bandage())
+item_add(new item_toy_knife());
+item_add(new item_bandage());

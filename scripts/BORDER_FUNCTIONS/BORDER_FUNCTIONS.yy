@@ -6,7 +6,7 @@
   "name":"BORDER_FUNCTIONS",
   "parent":{
     "name":"Scripts",
-    "path":"folders/ENGINE/Scripts.yy",
+    "path":"folders/@ENGINE/Scripts.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",
