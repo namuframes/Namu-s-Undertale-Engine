@@ -1,3 +1,3 @@
 event_inherited();
-follow_depth();
+depth_ysort();
 texts = [];

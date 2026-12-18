@@ -1,9 +1,9 @@
 {
   "$GMScript":"v1",
-  "%Name":"follow_depth",
+  "%Name":"depth_ysort",
   "isCompatibility":false,
   "isDnD":false,
-  "name":"follow_depth",
+  "name":"depth_ysort",
   "parent":{
     "name":"OVERWORLD",
     "path":"folders/@ENGINE/Scripts/OVERWORLD.yy",
